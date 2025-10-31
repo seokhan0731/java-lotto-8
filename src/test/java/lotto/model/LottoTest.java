@@ -23,5 +23,12 @@ class LottoTest {
                 .hasMessage("[ERROR] 로또 번호는 중복되면 안됩니다.");
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("로또 번호의 범위가 1~45가 아니면 예외가 발생한다.")
+    @Test
+    void lottoRangeException() {
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 46)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 로또 번호는 1~45 사이의 숫자만 가집니다.");
+    }
+
 }
