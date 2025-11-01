@@ -32,4 +32,19 @@ public class LottosTest {
         assertThat(numbermatched).hasSize(2);
         assertThat(numbermatched).containsExactly(6, 1);
     }
+
+    @DisplayName("보너스 번호와의 일치 여부 반환")
+    @Test
+    void bonusNumberMatched() {
+        Amount amount = new Amount(2000);
+        Lottos myLottos = new Lottos(amount.buy());
+        NumberGenerator a = new FakeGenerator(List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1));
+        myLottos.issueLottos(a);
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Bonus number = new Bonus(7, winningLotto);
+
+        List<Boolean> bonusNumberMatched = myLottos.matchWithBonusNumber(number);
+        assertThat(bonusNumberMatched).hasSize(2);
+        assertThat(bonusNumberMatched).containsExactly(false, true);
+    }
 }
