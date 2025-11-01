@@ -50,4 +50,11 @@ class LottoTest {
         assertThat(myLotto.matchBonus(number)).isEqualTo(true);
     }
 
+    @DisplayName("오름차순 정렬 로또 번호 반환")
+    @Test
+    void sortedNumbers() {
+        Lotto myLotto = new Lotto(List.of(6, 5, 4, 3, 2, 1));
+        List<Integer> numbers = myLotto.getSortedNumbers();
+        assertThat(numbers).containsExactly(1, 2, 3, 4, 5, 6);
+    }
 }
