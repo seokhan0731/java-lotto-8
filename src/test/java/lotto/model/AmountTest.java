@@ -3,8 +3,7 @@ package lotto.model;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class AmountTest {
@@ -22,5 +21,12 @@ public class AmountTest {
         assertThatThrownBy(() -> new Amount(-1000))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("[ERROR] 구입 금액은 양수여야합니다.");
+    }
+
+    @DisplayName("구입 금액에 맞춘 발행할 로또 수 반환")
+    @Test
+    void howManyBuy() {
+        Amount a = new Amount(10000);
+        assertThat(a.buy()).isEqualTo(10);
     }
 }
