@@ -12,7 +12,8 @@ public class Result {
     }
 
     public double profitRate() {
-        return totalProfit() / (lottoResults.size() * AMOUNT_PER_LOTTO) * PERCENTAGE_RATE;
+        double originRate = calculateRate();
+        return Math.round(originRate * PERCENTAGE_RATE) / PERCENTAGE_RATE;
     }
 
     private long totalProfit() {
@@ -21,4 +22,7 @@ public class Result {
                 .sum();
     }
 
+    private double calculateRate() {
+        return totalProfit() / (lottoResults.size() * AMOUNT_PER_LOTTO) * PERCENTAGE_RATE;
+    }
 }
