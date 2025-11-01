@@ -33,11 +33,8 @@ public enum Rank {
         if (matchCount == 6) {
             return First;
         }
-        if (matchCount == 5 && matchBonus) {
-            return Second;
-        }
-        if (matchCount == 5 && !matchBonus) {
-            return Third;
+        if (matchCount == 5) {
+            return decideByBonus(matchBonus);
         }
         if (matchCount == 4) {
             return Fourth;
@@ -46,5 +43,12 @@ public enum Rank {
             return Fifth;
         }
         return Other;
+    }
+
+    private static Rank decideByBonus(Boolean matchBonus) {
+        if (matchBonus) {
+            return Second;
+        }
+        return Third;
     }
 }
