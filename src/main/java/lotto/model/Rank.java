@@ -1,0 +1,41 @@
+package lotto.model;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public enum Rank {
+    First(6, 2000000000),
+    Second(5, 30000000),
+    Third(5, 1500000),
+    Fourth(4, 50000),
+    Fifth(3, 5000),
+    Other(0, 0);
+
+    private final int matchCount;
+    private final int prize;
+
+    Rank(int matchCount, int prize) {
+        this.matchCount = matchCount;
+        this.prize = prize;
+    }
+
+    public static List<Rank> valueOf(List<Integer> matchCounts) {
+        return matchCounts.stream()
+                .map(matchCount -> valueOfOneCondition(matchCount))
+                .collect(Collectors.toList());
+    }
+
+    private static Rank valueOfOneCondition(Integer matchCount) {
+        if (matchCount == 6) {
+            return First;
+        }
+        if (matchCount == 4) {
+            return Fourth;
+        }
+        if (matchCount == 3) {
+            return Fifth;
+        }
+        return Other;
+    }
+}
