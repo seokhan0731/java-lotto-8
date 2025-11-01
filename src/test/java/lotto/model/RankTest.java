@@ -33,4 +33,17 @@ public class RankTest {
         assertThat(result).containsExactly(Rank.First, Rank.Fourth, Rank.Fifth);
     }
 
+    @DisplayName("2등 당첨 계산")
+    @Test
+    void secondRank() {
+        Lottos myLottos = new Lottos(1);
+        NumberGenerator a = new FakeGenerator(List.of(1, 2, 3, 4, 5, 6));
+        myLottos.issueLottos(a);
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 7));
+        Bonus bonusNumber = new Bonus(6, winningLotto);
+        List<Rank> result = Rank.valueOf(myLottos.matchNumbersAll(winningLotto), myLottos.matchBonusAll(winningLotto));
+        assertThat(result).hasSize(1);
+        assertThat(result).containsExactly(Rank.Second);
+    }
+
 }
