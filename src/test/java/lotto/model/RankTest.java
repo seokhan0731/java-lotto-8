@@ -20,4 +20,17 @@ public class RankTest {
         assertThat(result).hasSize(1);
         assertThat(result).containsExactly(Rank.First);
     }
+
+    @DisplayName("1,4,5등 당첨 계산")
+    @Test
+    void resultExceptMatch5Numbers() {
+        Lottos myLottos = new Lottos(3);
+        NumberGenerator a = new FakeGenerator(List.of(1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 11, 12, 1, 2, 3, 10, 11, 12));
+        myLottos.issueLottos(a);
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        List<Rank> result = Rank.valueOf(myLottos.matchNumbersAll(winningLotto));
+        assertThat(result).hasSize(3);
+        assertThat(result).containsExactly(Rank.First, Rank.Fourth, Rank.Fifth);
+    }
+
 }
