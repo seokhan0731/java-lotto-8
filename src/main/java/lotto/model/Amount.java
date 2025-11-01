@@ -17,4 +17,9 @@ public class Amount {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원으로 나누어 떨어져야합니다.");
         }
     }
+
+    public int buy() {
+        return amount / AMOUNT_PER_LOTTO;
+    }
+
 }
