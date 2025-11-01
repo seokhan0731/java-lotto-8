@@ -27,5 +27,10 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    public int matchNumbers(Lotto winningLotto) {
+        long count = numbers.stream()
+                .filter(winningLotto.numbers::contains)
+                .count();
+        return (int) count;
+    }
 }
