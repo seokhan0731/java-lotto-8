@@ -45,8 +45,9 @@ class LottoTest {
     @Test
     void bonusNumberMatched() {
         Lotto myLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-        Bonus number = new Bonus(3, List.of(4, 5, 6, 7, 8, 9));
-        assertThat(myLotto.matchBonus()).isEqualTo(true);
+        Lotto winningLotto = new Lotto(List.of(4, 5, 6, 7, 8, 9));
+        Bonus number = new Bonus(3, winningLotto);
+        assertThat(myLotto.matchBonus(number)).isEqualTo(true);
     }
 
 }
