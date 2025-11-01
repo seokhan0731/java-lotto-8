@@ -37,4 +37,10 @@ public class Lottos {
                 .map(lotto -> lotto.matchBonus(number))
                 .collect(Collectors.toList());
     }
+
+    public List<List<Integer>> getSortedNumbersAll() {
+        return lottos.stream()
+                .map(Lotto::getSortedNumbers)
+                .collect(Collectors.toList());
+    }
 }
