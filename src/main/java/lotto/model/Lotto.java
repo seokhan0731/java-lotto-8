@@ -1,6 +1,7 @@
 package lotto.model;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -41,7 +42,13 @@ public class Lotto {
         return false;
     }
 
-    public boolean matchBonus(Bonus bonusNumber){
+    public boolean matchBonus(Bonus bonusNumber) {
         return bonusNumber.matchBonusNumber(this.numbers);
+    }
+
+    public List<Integer> getSortedNumbers() {
+        return numbers.stream()
+                .sorted()
+                .collect(Collectors.toList());
     }
 }
