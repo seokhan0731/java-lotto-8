@@ -16,7 +16,8 @@ public class RankTest {
         NumberGenerator a = new FakeGenerator(List.of(1, 2, 3, 4, 5, 6));
         myLottos.issueLottos(a);
         Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-        List<Rank> result = Rank.valueOf(myLottos.matchNumbersAll(winningLotto));
+        Bonus bonusNumber = new Bonus(30, winningLotto);
+        List<Rank> result = Rank.valueOf(myLottos.matchNumbersAll(winningLotto), myLottos.matchBonusAll(bonusNumber));
         assertThat(result).hasSize(1);
         assertThat(result).containsExactly(Rank.First);
     }
@@ -28,7 +29,8 @@ public class RankTest {
         NumberGenerator a = new FakeGenerator(List.of(1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 11, 12, 1, 2, 3, 10, 11, 12));
         myLottos.issueLottos(a);
         Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-        List<Rank> result = Rank.valueOf(myLottos.matchNumbersAll(winningLotto));
+        Bonus bonusNumber = new Bonus(30, winningLotto);
+        List<Rank> result = Rank.valueOf(myLottos.matchNumbersAll(winningLotto), myLottos.matchBonusAll(bonusNumber));
         assertThat(result).hasSize(3);
         assertThat(result).containsExactly(Rank.First, Rank.Fourth, Rank.Fifth);
     }
@@ -41,7 +43,7 @@ public class RankTest {
         myLottos.issueLottos(a);
         Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 7));
         Bonus bonusNumber = new Bonus(6, winningLotto);
-        List<Rank> result = Rank.valueOf(myLottos.matchNumbersAll(winningLotto), myLottos.matchBonusAll(winningLotto));
+        List<Rank> result = Rank.valueOf(myLottos.matchNumbersAll(winningLotto), myLottos.matchBonusAll(bonusNumber));
         assertThat(result).hasSize(1);
         assertThat(result).containsExactly(Rank.Second);
     }

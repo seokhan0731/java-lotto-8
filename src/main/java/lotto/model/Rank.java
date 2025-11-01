@@ -20,15 +20,24 @@ public enum Rank {
         this.prize = prize;
     }
 
-    public static List<Rank> valueOf(List<Integer> matchCounts) {
-        return matchCounts.stream()
-                .map(matchCount -> valueOfOneCondition(matchCount))
-                .collect(Collectors.toList());
+    public static List<Rank> valueOf(List<Integer> matchCounts, List<Boolean> matchBonuses) {
+
+        List<Rank> result = new ArrayList<>();
+        for (int i = 0; i < matchCounts.size(); i++) {
+            result.add(valueOfOneCondition(matchCounts.get(i), matchBonuses.get(i)));
+        }
+        return result;
     }
 
-    private static Rank valueOfOneCondition(Integer matchCount) {
+    private static Rank valueOfOneCondition(Integer matchCount, Boolean matchBonus) {
         if (matchCount == 6) {
             return First;
+        }
+        if (matchCount == 5 && matchBonus) {
+            return Second;
+        }
+        if (matchCount == 5 && !matchBonus) {
+            return Third;
         }
         if (matchCount == 4) {
             return Fourth;
