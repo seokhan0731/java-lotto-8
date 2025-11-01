@@ -19,4 +19,17 @@ public class LottosTest {
         lottos.issueLottos(a);
         assertThat(lottos.getLottos().size()).isEqualTo(2);
     }
+
+    @DisplayName("일치하는 번호의 수 반환")
+    @Test
+    void numberMatched() {
+        Amount amount = new Amount(2000);
+        Lottos lottos = new Lottos(amount.buy());
+        NumberGenerator a = new FakeGenerator(List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1));
+        lottos.issueLottos(a);
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        List<Integer> numbermatched = lottos.matchNumbers(winningLotto);
+        assertThat(numbermatched).hasSize(2);
+        assertThat(numbermatched).containsExactly(6, 1);
+    }
 }
