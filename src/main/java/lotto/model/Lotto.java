@@ -40,4 +40,8 @@ public class Lotto {
         }
         return false;
     }
+
+    public boolean matchBonus(Bonus bonusNumber){
+        return bonusNumber.matchBonusNumber(this.numbers);
+    }
 }

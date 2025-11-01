@@ -19,4 +19,10 @@ public class Bonus {
         }
     }
 
+    public boolean matchBonusNumber(List<Integer> lottoNumbers) {
+        if (lottoNumbers.contains(number)) {
+            return true;
+        }
+        return false;
+    }
 }
