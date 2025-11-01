@@ -33,4 +33,11 @@ public class Lotto {
                 .count();
         return (int) count;
     }
+
+    public boolean duplicateWithBonus(int bonusNUmber) {
+        if (numbers.contains(bonusNUmber)) {
+            return true;
+        }
+        return false;
+    }
 }
