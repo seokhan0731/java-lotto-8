@@ -47,4 +47,15 @@ public class LottosTest {
         assertThat(bonusNumberMatched).hasSize(2);
         assertThat(bonusNumberMatched).containsExactly(false, true);
     }
+
+    @DisplayName("여러개의 로또 번호 오름차순 정렬")
+    @Test
+    void sortedLottosNumbers() {
+        Lottos myLottos = new Lottos(2);
+        NumberGenerator a = new FakeGenerator(List.of(1, 3, 6, 8, 2, 10, 12, 5, 7, 3, 9, 25));
+        myLottos.issueLottos(a);
+        List<List<Integer>> lottosNumbers = myLottos.getSortedNumbersAll();
+        assertThat(lottosNumbers).hasSize(2);
+        assertThat(lottosNumbers).containsExactly(List.of(1, 2, 3, 6, 8, 10), List.of(3, 5, 7, 9, 12, 25));
+    }
 }
