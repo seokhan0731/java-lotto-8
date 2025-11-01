@@ -2,6 +2,7 @@ package lotto.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Lottos {
     private List<Lotto> lottos;
@@ -24,4 +25,11 @@ public class Lottos {
     public List<Lotto> getLottos() {
         return lottos;
     }
+
+    public List<Integer> matchNumbers(Lotto winningLotto) {
+        return lottos.stream()
+                .map(lotto -> lotto.matchNumbers(winningLotto))
+                .collect(Collectors.toList());
+    }
+
 }
