@@ -32,4 +32,9 @@ public class Lottos {
                 .collect(Collectors.toList());
     }
 
+    public List<Boolean> matchWithBonusNumber(Bonus number) {
+        return lottos.stream()
+                .map(lotto -> lotto.matchBonus(number))
+                .collect(Collectors.toList());
+    }
 }
