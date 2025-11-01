@@ -15,4 +15,12 @@ public class AmountTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("[ERROR] 구입 금액은 1,000원으로 나누어 떨어져야합니다.");
     }
+
+    @DisplayName("구입 금액 양수가 아닌 경우 예외처리")
+    @Test
+    void notPositiveAmount() {
+        assertThatThrownBy(() -> new Amount(-1000))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 구입 금액은 양수여야합니다.");
+    }
 }
