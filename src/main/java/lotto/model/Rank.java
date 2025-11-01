@@ -21,7 +21,6 @@ public enum Rank {
     }
 
     public static List<Rank> valueOf(List<Integer> matchCounts, List<Boolean> matchBonuses) {
-
         List<Rank> result = new ArrayList<>();
         for (int i = 0; i < matchCounts.size(); i++) {
             result.add(valueOfOneCondition(matchCounts.get(i), matchBonuses.get(i)));
@@ -50,5 +49,9 @@ public enum Rank {
             return Second;
         }
         return Third;
+    }
+
+    public int getPrize() {
+        return prize;
     }
 }
