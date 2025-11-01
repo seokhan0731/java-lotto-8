@@ -28,7 +28,7 @@ public class LottosTest {
         NumberGenerator a = new FakeGenerator(List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1));
         lottos.issueLottos(a);
         Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-        List<Integer> numbermatched = lottos.matchNumbers(winningLotto);
+        List<Integer> numbermatched = lottos.matchNumbersAll(winningLotto);
         assertThat(numbermatched).hasSize(2);
         assertThat(numbermatched).containsExactly(6, 1);
     }
@@ -43,7 +43,7 @@ public class LottosTest {
         Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         Bonus number = new Bonus(7, winningLotto);
 
-        List<Boolean> bonusNumberMatched = myLottos.matchWithBonusNumber(number);
+        List<Boolean> bonusNumberMatched = myLottos.matchBonusAll(number);
         assertThat(bonusNumberMatched).hasSize(2);
         assertThat(bonusNumberMatched).containsExactly(false, true);
     }

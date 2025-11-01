@@ -26,13 +26,13 @@ public class Lottos {
         return lottos;
     }
 
-    public List<Integer> matchNumbers(Lotto winningLotto) {
+    public List<Integer> matchNumbersAll(Lotto winningLotto) {
         return lottos.stream()
                 .map(lotto -> lotto.matchNumbers(winningLotto))
                 .collect(Collectors.toList());
     }
 
-    public List<Boolean> matchWithBonusNumber(Bonus number) {
+    public List<Boolean> matchBonusAll(Bonus number) {
         return lottos.stream()
                 .map(lotto -> lotto.matchBonus(number))
                 .collect(Collectors.toList());
