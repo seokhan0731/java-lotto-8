@@ -41,4 +41,12 @@ class LottoTest {
         assertThat(matchCount).isEqualTo(5);
     }
 
+    @DisplayName("보너스 번호와 일치 여부 반환")
+    @Test
+    void bonusNumberMatched() {
+        Lotto myLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Bonus number = new Bonus(3, List.of(4, 5, 6, 7, 8, 9));
+        assertThat(myLotto.matchBonus()).isEqualTo(true);
+    }
+
 }
