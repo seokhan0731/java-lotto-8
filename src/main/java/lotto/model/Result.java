@@ -9,7 +9,7 @@ import java.util.HashMap;
 
 public class Result {
     private static final int AMOUNT_PER_LOTTO = 1000;
-    private static final int PERCENTAGE_RATE = 100;
+    private static final double PERCENTAGE_RATE = 100;
     private List<Rank> lottoResults;
 
     public Result(List<Rank> lottoResults) {
@@ -28,7 +28,7 @@ public class Result {
     }
 
     private double calculateRate() {
-        return totalProfit() / (lottoResults.size() * AMOUNT_PER_LOTTO) * PERCENTAGE_RATE;
+        return totalProfit() * PERCENTAGE_RATE / (lottoResults.size() * AMOUNT_PER_LOTTO);
     }
 
     public List<ResultDTO> getResults() {
