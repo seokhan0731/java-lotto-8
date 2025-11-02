@@ -20,18 +20,14 @@ public class LottoController {
     public void run() {
         Amount validAmount = getValidAmount();
         Lottos myLottos = new Lottos(validAmount.buy());
-        NumberGenerator randomGenerator = new RandomGenerator();
-        myLottos.issueLottos(randomGenerator);
-        outputView.printLottosHeader(validAmount.buy());
-        outputView.printLottos(myLottos.getNumbersAll());
+        issueLottos(myLottos);
+        printMyLottos(validAmount.buy(), myLottos);
 
         Lotto winningLotto = getValidWinningLotto();
         Bonus validBonus = getValidBonus(winningLotto);
 
         Result lottoResult = new Result(Rank.valueOf(myLottos.matchNumbersAll(winningLotto), myLottos.matchBonusAll(validBonus)));
-        outputView.printResultHeader();
-        outputView.printLottosResults(Rank.getCategory(), lottoResult.getResults());
-        outputView.printProfitRate(lottoResult.profitRate());
+        printResults(lottoResult);
     }
 
     private Amount getValidAmount() {
@@ -68,6 +64,22 @@ public class LottoController {
                 System.out.println(e.getMessage());
             }
         }
+    }
+
+    private void issueLottos(Lottos lottos) {
+        NumberGenerator randomGenerator = new RandomGenerator();
+        lottos.issueLottos(randomGenerator);
+    }
+
+    private void printMyLottos(int amount, Lottos lottos) {
+        outputView.printLottosHeader(amount);
+        outputView.printLottos(lottos.getNumbersAll());
+    }
+
+    private void printResults(Result lottoResult) {
+        outputView.printResultHeader();
+        outputView.printLottosResults(Rank.getCategory(), lottoResult.getResults());
+        outputView.printProfitRate(lottoResult.profitRate());
     }
 
 }
