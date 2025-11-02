@@ -1,6 +1,6 @@
 package lotto.model;
 
-import lotto.dto.ResultDTO;
+import lotto.dto.CategoryDTO;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -58,12 +58,12 @@ public enum Rank {
         return prize;
     }
 
-    public static List<ResultDTO> getCategory() {
+    public static List<CategoryDTO> getCategory() {
         List<Rank> category = Arrays.asList(Rank.values());
         return category.stream()
                 .sorted(Comparator.reverseOrder())
                 .skip(1)
-                .map(rank -> new ResultDTO(rank.matchCount, rank.prize))
+                .map(rank -> new CategoryDTO(rank.matchCount, rank.prize))
                 .toList();
     }
 }
