@@ -15,4 +15,13 @@ public class InputParserTest {
         assertThat(a).isEqualTo(3000);
     }
 
+    @DisplayName("숫자로만 구성되지 않은 입력")
+    @Test
+    void stringConsistsOfChar() {
+        InputParser inputParser = new InputParser("a");
+        assertThatThrownBy(inputParser::getSingleInt)
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 입력은 숫자로만 이루어져있어야합니다.");
+    }
+
 }
