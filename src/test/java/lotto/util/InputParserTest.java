@@ -33,4 +33,14 @@ public class InputParserTest {
         assertThat(a).isEqualTo(List.of(3, 45));
     }
 
+    @DisplayName("쉼표와 숫자로만 구성되어 있지 않은 경우")
+    @Test
+    void inputNotOnlyDecimal() {
+        assertThatThrownBy(() -> {
+            InputParser.getMultiInt("a,3;2");
+        })
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 입력은 숫자와 쉼표 구성만 허용합니다.");
+    }
+
 }
