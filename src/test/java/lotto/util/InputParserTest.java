@@ -26,4 +26,11 @@ public class InputParserTest {
                 .hasMessage("[ERROR] 입력은 단일 숫자로만 이루어져있어야합니다.");
     }
 
+    @DisplayName("쉼표로 구분된 정수들 파싱")
+    @Test
+    void parseMultiInt() {
+        List<Integer> a = InputParser.getMultiInt("3,45");
+        assertThat(a).isEqualTo(List.of(3, 45));
+    }
+
 }
