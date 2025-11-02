@@ -2,6 +2,7 @@ package lotto.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class Lottos {
@@ -38,9 +39,9 @@ public class Lottos {
                 .collect(Collectors.toList());
     }
 
-    public List<List<Integer>> getSortedNumbersAll() {
+    public List<Set<Integer>> getNumbersAll() {
         return lottos.stream()
-                .map(Lotto::getSortedNumbers)
+                .map(Lotto::getNumbers)
                 .collect(Collectors.toList());
     }
 }

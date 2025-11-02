@@ -1,6 +1,8 @@
 package lotto.model;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class Lotto {
@@ -46,9 +48,7 @@ public class Lotto {
         return bonusNumber.matchBonusNumber(this.numbers);
     }
 
-    public List<Integer> getSortedNumbers() {
-        return numbers.stream()
-                .sorted()
-                .collect(Collectors.toList());
+    public Set<Integer> getNumbers() {
+        return new HashSet<>(numbers);
     }
 }

@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -50,11 +51,11 @@ class LottoTest {
         assertThat(myLotto.matchBonus(number)).isEqualTo(true);
     }
 
-    @DisplayName("오름차순 정렬 로또 번호 반환")
+    @DisplayName("단일 로또 번호 반환")
     @Test
     void sortedNumbers() {
         Lotto myLotto = new Lotto(List.of(6, 5, 4, 3, 2, 1));
-        List<Integer> numbers = myLotto.getSortedNumbers();
-        assertThat(numbers).containsExactly(1, 2, 3, 4, 5, 6);
+        Set<Integer> numbers = myLotto.getNumbers();
+        assertThat(numbers).containsExactlyInAnyOrder(1, 2, 3, 4, 5, 6);
     }
 }

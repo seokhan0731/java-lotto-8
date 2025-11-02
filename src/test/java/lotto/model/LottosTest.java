@@ -3,7 +3,10 @@ package lotto.model;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomUniqueNumbersInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
@@ -48,14 +51,15 @@ public class LottosTest {
         assertThat(bonusNumberMatched).containsExactly(false, true);
     }
 
-    @DisplayName("여러개의 로또 번호 오름차순 정렬")
+    @DisplayName("여러개의 로또 번호 반환")
     @Test
     void sortedLottosNumbers() {
         Lottos myLottos = new Lottos(2);
         NumberGenerator a = new FakeGenerator(List.of(1, 3, 6, 8, 2, 10, 12, 5, 7, 3, 9, 25));
         myLottos.issueLottos(a);
-        List<List<Integer>> lottosNumbers = myLottos.getSortedNumbersAll();
+        List<Set<Integer>> lottosNumbers = myLottos.getNumbersAll();
         assertThat(lottosNumbers).hasSize(2);
-        assertThat(lottosNumbers).containsExactly(List.of(1, 2, 3, 6, 8, 10), List.of(3, 5, 7, 9, 12, 25));
+        assertThat(lottosNumbers)
+                .containsExactlyInAnyOrder(Set.of(1, 2, 3, 6, 8, 10), Set.of(3, 5, 7, 9, 12, 25));
     }
 }
