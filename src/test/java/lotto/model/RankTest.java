@@ -1,5 +1,6 @@
 package lotto.model;
 
+import lotto.dto.ResultDTO;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -48,4 +49,15 @@ public class RankTest {
         assertThat(result).containsExactly(Rank.Second);
     }
 
+    @DisplayName("enum 필드 값 출력")
+    @Test
+    void printEnumMember() {
+        List<ResultDTO> category = Rank.getCategory();
+        assertThat(category).hasSize(5);
+        assertThat(category).containsExactly(new ResultDTO(3, 5000),
+                new ResultDTO(4, 50000),
+                new ResultDTO(5, 1500000),
+                new ResultDTO(5, 30000000),
+                new ResultDTO(6, 2000000000));
+    }
 }
