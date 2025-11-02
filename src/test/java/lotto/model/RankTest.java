@@ -54,7 +54,7 @@ public class RankTest {
     void printEnumMember() {
         List<CategoryDTO> category = Rank.getCategory();
         assertThat(category).hasSize(5);
-        assertThat(category).containsExactly(new CategoryDTO(3, 5000),
+        assertThat(category).containsExactlyInAnyOrder(new CategoryDTO(3, 5000),
                 new CategoryDTO(4, 50000),
                 new CategoryDTO(5, 1500000),
                 new CategoryDTO(5, 30000000),

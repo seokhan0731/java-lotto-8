@@ -63,7 +63,7 @@ public enum Rank {
             }
             category.add(new CategoryDTO(r.matchCount, r.prize));
         }
-        return category.reversed();
+        return category;
     }
 
     public int getPrize() {
