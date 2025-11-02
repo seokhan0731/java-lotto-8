@@ -1,9 +1,19 @@
 package lotto.model;
 
+/**
+ * 구매 금액 관련 로직을 수행하는 클래스입니다.
+ * 구매 금액의 유효성 검사와 금액만큼의 로또 개수 반환을 수행합니다.
+ */
 public class Amount {
     private static final int AMOUNT_PER_LOTTO = 1000;
-    int amount;
+    private int amount;
 
+    /**
+     * 구매 금액을 담당하는 Amount 객체를 생성합니다.
+     *
+     * @param amount 입력된 구매 금액
+     * @throws IllegalArgumentException 구입 금액이 양수가 아닌 경우, 1000원 단위로 떨어지지 않는 경우 발생합니다.
+     */
     public Amount(int amount) {
         validate(amount);
         this.amount = amount;
@@ -18,6 +28,11 @@ public class Amount {
         }
     }
 
+    /**
+     * 구매 금액만큼의 발행할 로또 개수를 반환합니다.
+     *
+     * @return 발행할 로또 개수
+     */
     public int buy() {
         return amount / AMOUNT_PER_LOTTO;
     }

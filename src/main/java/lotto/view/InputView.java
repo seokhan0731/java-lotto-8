@@ -2,6 +2,9 @@ package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
 
+/**
+ * 콘솔을 통해 사용자의 입력을 받는 기능을 제공하는 클래스입니다.
+ */
 public class InputView {
     private final String INPUT_PROMPT_FOR_AMOUNT = "구입금액을 입력해 주세요.";
     private final String INPUT_PROMPT_FOR_LOTTO = "당첨 번호를 입력해 주세요.";
