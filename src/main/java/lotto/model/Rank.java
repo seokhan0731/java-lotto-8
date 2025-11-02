@@ -54,16 +54,19 @@ public enum Rank {
         return Third;
     }
 
-    public int getPrize() {
-        return prize;
+    public static List<CategoryDTO> getCategory() {
+        List<Rank> rank = Arrays.asList(Rank.values());
+        List<CategoryDTO> category = new ArrayList<>();
+        for (Rank r : rank) {
+            if (r == Other) {
+                continue;
+            }
+            category.add(new CategoryDTO(r.matchCount, r.prize));
+        }
+        return category.reversed();
     }
 
-    public static List<CategoryDTO> getCategory() {
-        List<Rank> category = Arrays.asList(Rank.values());
-        return category.stream()
-                .sorted(Comparator.reverseOrder())
-                .skip(1)
-                .map(rank -> new CategoryDTO(rank.matchCount, rank.prize))
-                .toList();
+    public int getPrize() {
+        return prize;
     }
 }
