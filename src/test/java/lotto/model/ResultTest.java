@@ -37,8 +37,11 @@ public class ResultTest {
         Result results = new Result(rankResult);
         List<ResultDTO> r = results.getResults();
 
-        assertThat(r).hasSize(2);
+        assertThat(r).hasSize(5);
         assertThat(r).containsExactlyInAnyOrder(new ResultDTO(2000000000, 1),
-                new ResultDTO(1500000, 1));
+                new ResultDTO(1500000, 1),
+                new ResultDTO(30000000, 0),
+                new ResultDTO(50000, 0),
+                new ResultDTO(5000, 0));
     }
 }

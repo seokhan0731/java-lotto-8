@@ -42,14 +42,26 @@ public class Result {
     }
 
     private Map<Integer, Integer> resultsToMap() {
-        Map<Integer, Integer> rankCounts = new HashMap<>();
-
+        Map<Integer, Integer> rankCounts = initializeMap();
         for (Rank r : lottoResults) {
             if (r == Rank.Other) {
                 continue;
             }
-            rankCounts.put(r.getPrize(), rankCounts.getOrDefault(r.getPrize(), 0) + 1);
+            int prize = r.getPrize();
+            rankCounts.put(prize, rankCounts.get(prize) + 1);
         }
         return rankCounts;
     }
+
+    private Map<Integer, Integer> initializeMap() {
+        Map<Integer, Integer> rankCounts = new HashMap<>();
+        for (Rank r : Rank.values()) {
+            if (r == Rank.Other) {
+                continue;
+            }
+            rankCounts.put(r.getPrize(), 0);
+        }
+        return rankCounts;
+    }
+
 }
