@@ -1,18 +1,11 @@
 package lotto.util;
 
 public class InputParser {
-    private String input;
-
-    public InputParser(String input) {
-        this.input = input;
-    }
-
-    public int getSingleInt() {
+    public static int getSingleInt(String input) {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 입력은 숫자로만 이루어져있어야합니다.");
+            throw new IllegalArgumentException("[ERROR] 입력은 단일 숫자로만 이루어져있어야합니다.");
         }
     }
-
 }

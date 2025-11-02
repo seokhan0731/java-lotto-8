@@ -3,6 +3,8 @@ package lotto.util;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -10,18 +12,18 @@ public class InputParserTest {
     @DisplayName("단일 정수 파싱")
     @Test
     void parseSingleInt() {
-        InputParser inputParser = new InputParser("3000");
-        int a = inputParser.getSingleInt();
+        int a = InputParser.getSingleInt("3000");
         assertThat(a).isEqualTo(3000);
     }
 
-    @DisplayName("숫자로만 구성되지 않은 입력")
+    @DisplayName("숫자로만 구성되지 않은 단일 입력")
     @Test
     void stringConsistsOfChar() {
-        InputParser inputParser = new InputParser("a");
-        assertThatThrownBy(inputParser::getSingleInt)
+        assertThatThrownBy(() -> {
+            InputParser.getSingleInt("a");
+        })
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("[ERROR] 입력은 숫자로만 이루어져있어야합니다.");
+                .hasMessage("[ERROR] 입력은 단일 숫자로만 이루어져있어야합니다.");
     }
 
 }
