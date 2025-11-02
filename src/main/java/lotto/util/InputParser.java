@@ -17,9 +17,11 @@ public class InputParser {
     }
 
     public static List<Integer> getMultiInt(String input) {
-
         if (!validateFormat(input)) {
             throw new IllegalArgumentException("[ERROR] 입력은 숫자와 쉼표 구성만 허용합니다.");
+        }
+        if (!validateDelimiterUse(input)) {
+            throw new IllegalArgumentException("[ERROR] 쉼표는 숫자 사이에 하나씩만 존재할 수 있습니다.");
         }
         return Arrays.asList(input.split(","))
                 .stream()
@@ -34,4 +36,10 @@ public class InputParser {
         return true;
     }
 
+    private static boolean validateDelimiterUse(String input) {
+        if (input.contains(",,") || input.startsWith(",") || input.endsWith(",")) {
+            return false;
+        }
+        return true;
+    }
 }
