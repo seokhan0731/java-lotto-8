@@ -43,4 +43,14 @@ public class InputParserTest {
                 .hasMessage("[ERROR] 입력은 숫자와 쉼표 구성만 허용합니다.");
     }
 
+    @DisplayName("번호가 쉼표로 구분되지 않은 경우")
+    @Test
+    void invalidDelimiterUse() {
+        assertThatThrownBy(() -> {
+            InputParser.getMultiInt(",1,3,2,,5,");
+        })
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 쉼표는 숫자 사이에 하나씩만 존재할 수 있습니다.");
+    }
+
 }
