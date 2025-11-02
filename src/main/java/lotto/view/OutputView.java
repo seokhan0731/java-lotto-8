@@ -44,13 +44,13 @@ public class OutputView {
 
     private List<CategoryDTO> sortCategories(List<CategoryDTO> categories) {
         return categories.stream()
-                .sorted(Comparator.comparing(CategoryDTO::prize).reversed())
+                .sorted(Comparator.comparing(CategoryDTO::prize))
                 .toList();
     }
 
     private List<ResultDTO> sortResults(List<ResultDTO> results) {
         return results.stream()
-                .sorted(Comparator.comparing(ResultDTO::prize).reversed())
+                .sorted(Comparator.comparing(ResultDTO::prize))
                 .toList();
     }
 
