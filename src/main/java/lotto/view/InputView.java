@@ -13,11 +13,13 @@ public class InputView {
     }
 
     public String readLotto() {
+        System.out.println();
         System.out.println(INPUT_PROMPT_FOR_LOTTO);
         return Console.readLine();
     }
 
     public String readBonus() {
+        System.out.println();
         System.out.println(INPUT_PROMPT_FOR_BONUS);
         return Console.readLine();
     }

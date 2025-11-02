@@ -5,31 +5,35 @@ import lotto.dto.ResultDTO;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class OutputView {
-    private final String LOTTOS_HEADER = "%d를 구매했습니다.\012";
+    private final String LOTTOS_HEADER = "%d개를 구매했습니다.\012";
     private final String RESULT_HEADER = "당첨 통계\012---";
-    private final String RESULT_PROMPT_EXCEPT_2ND = "%d개 일치 (%,d) - %d개\012";
-    private final String RESULT_PROMPT_2ND = "%d개 일치, 보너스 볼 일치 (%,d) - %d개\012";
-    private final String TOTAL_PROFIT_PROMPT = "총 수익률은 %f%%입니다.";
+    private final String RESULT_PROMPT_EXCEPT_2ND = "%d개 일치 (%,d원) - %d개\012";
+    private final String RESULT_PROMPT_2ND = "%d개 일치, 보너스 볼 일치 (%,d원) - %d개\012";
+    private final String TOTAL_PROFIT_PROMPT = "총 수익률은 %.1f%%입니다.";
     private final int secondPrize = 30000000;
 
     public void printLottosHeader(int amount) {
+        System.out.println();
         System.out.printf(LOTTOS_HEADER, amount);
     }
 
-    public void printLottos(List<List<Integer>> lottos) {
+    public void printLottos(List<Set<Integer>> lottos) {
         lottos.forEach(this::printSingleLotto);
+        System.out.println();
     }
 
-    private void printSingleLotto(List<Integer> lotto) {
+    private void printSingleLotto(Set<Integer> lotto) {
         System.out.println(lotto.stream()
                 .sorted()
                 .collect(Collectors.toList()));
     }
 
     public void printResultHeader() {
+        System.out.println();
         System.out.println(RESULT_HEADER);
     }
 
@@ -62,7 +66,7 @@ public class OutputView {
         System.out.printf(RESULT_PROMPT_EXCEPT_2ND, category.matchCount(), category.prize(), result.number());
     }
 
-    public void printProfitRate(int profitRate) {
+    public void printProfitRate(double profitRate) {
         System.out.printf(TOTAL_PROFIT_PROMPT, profitRate);
     }
 }
