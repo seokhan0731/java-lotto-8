@@ -33,19 +33,25 @@ public class OutputView {
         System.out.println(RESULT_HEADER);
     }
 
-    public void printResults(List<CategoryDTO> categories, List<ResultDTO> results, int totalProfit) {
-        List<CategoryDTO> sortedCategories = categories.stream()
-                .sorted(Comparator.comparing(CategoryDTO::prize).reversed())
-                .toList();
-
-        List<ResultDTO> sortedResults = results.stream()
-                .sorted(Comparator.comparing(ResultDTO::prize).reversed())
-                .toList();
+    public void printLottosResults(List<CategoryDTO> categories, List<ResultDTO> results) {
+        List<CategoryDTO> sortedCategories = sortCategories(categories);
+        List<ResultDTO> sortedResults = sortResults(results);
 
         for (int i = 0; i < sortedCategories.size(); i++) {
             printSingleResult(sortedCategories.get(i), sortedResults.get(i));
         }
-        System.out.printf(TOTAL_PROFIT_PROMPT, totalProfit);
+    }
+
+    private List<CategoryDTO> sortCategories(List<CategoryDTO> categories) {
+        return categories.stream()
+                .sorted(Comparator.comparing(CategoryDTO::prize).reversed())
+                .toList();
+    }
+
+    private List<ResultDTO> sortResults(List<ResultDTO> results) {
+        return results.stream()
+                .sorted(Comparator.comparing(ResultDTO::prize).reversed())
+                .toList();
     }
 
     private void printSingleResult(CategoryDTO category, ResultDTO result) {
@@ -54,5 +60,9 @@ public class OutputView {
             return;
         }
         System.out.printf(RESULT_PROMPT_EXCEPT_2ND, category.matchCount(), category.prize(), result.number());
+    }
+
+    public void printProfitRate(int profitRate) {
+        System.out.printf(TOTAL_PROFIT_PROMPT, profitRate);
     }
 }
