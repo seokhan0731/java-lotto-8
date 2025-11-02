@@ -26,11 +26,14 @@
 
 # #2. 예외 처리
 
+- [ ] 구입 금액의 입력이 숫자로만 구성된 것이 아닌 경우, IllegalArgumentException을 발생시킵니다.
 - [x] 구입 금액이 1.000원으로 나누어 떨어지지 않는 경우, IllegalArgumentException을 발생시킵니다.
 - [x] 구입 금액이 양수가 아닌 경우, IllegalArgumentException을 발생시킵니다.
+- [ ] 당첨 번호의 입력이 숫자로만 구성된 것이 아닌 경우, IllegalArgumentException을 발생시킵니다.
 - [x] 당첨 번호의 입력이 1~45 사이의 숫자가 아닌 경우, IllegalArgumentException을 발생시킵니다.
 - [ ] 당첨 번호의 입력이 쉼표로 구분되지 않은 경우, IllegalArgumentException을 발생시킵니다.
 - [x] 당첨 번호의 입력이 6개 이상인 경우, IllegalArgumentException을 발생시킵니다.
 - [x] 당첨 번호의 입력이 중복되는 경우, IllegalArgumentException을 발생시킵니다.
+- [x] 보너스 번호의 입력이 숫자로만 구성된 것이 안ㅣㄴ 경우, IllegalArgumentException을 발생시킵니다.
 - [x] 보너스 번호의 입력이 1~45 사이의 숫자가 아닌 경우, IllegalArgumentException을 발생시킵니다.
 - [x] 보너스 번호의 입력이 당첨 번호와 중복되는 경우, IllegalArgumentException을 발생시킵니다.
