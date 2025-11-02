@@ -8,8 +8,11 @@ public class InputParser {
     }
 
     public int getSingleInt() {
-        return Integer.parseInt(input);
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 입력은 숫자로만 이루어져있어야합니다.");
+        }
     }
-
 
 }
